@@ -43,6 +43,11 @@ node <skill>/scripts/library.mjs items flow-batteries vehicle-to-grid
 one or two. `items` prints finished entries for `map.json` with the page and
 its date as the source.
 
+If the script cannot reach the network, use the tools of
+`https://www.envisioning.com/mcp` if they are connected, or open
+`https://www.envisioning.com/research/<hub>.md` with your web tool. If neither
+works, say so, and use only sources that the user gives you.
+
 Then search the web for what the library misses in this reader's field. Look
 at each sector and ask what a specialist would expect to see there. If the
 user has a list, a scan or cards in `./foresight/`, start from those.

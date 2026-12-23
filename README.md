@@ -18,9 +18,12 @@ Then ask, in your own words:
 > Make a technology map for a regional hospital. We have to choose what to
 > test before the 2028 budget.
 
-For Claude.ai or another agent that reads skills, download this repository
-and add the folder of a skill together with `core/`, which the skills read by
-relative path. The map scripts need Node.js 22 or newer and nothing else.
+In the Claude app, download
+[`technology-map.zip`](https://github.com/envisioning/skills/releases/latest/download/technology-map.zip)
+and upload it as a skill in the settings. The
+[latest release](https://github.com/envisioning/skills/releases/latest) has a
+zip for every skill. They work in any agent that reads `SKILL.md`. The map
+scripts need Node.js 22 or newer and nothing else.
 
 ## Start here
 
