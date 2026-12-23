@@ -59,10 +59,13 @@ Aim for 20 to 40 technologies. Leave out:
 - anything the reader could not act on, even later. List these in `rejected`
   with the reason.
 
-## 4. Merge
+## 4. Merge and rewrite
 
 Two names for the same choice are one entry. The test: would the reader make
 one decision about both, or two? Keep the plainest name, under 32 characters.
+
+The library describes a technology in general. Rewrite its summary in one
+sentence for this reader, and add no fact that the page does not have.
 
 ## 5. Readiness, with evidence
 
@@ -70,6 +73,14 @@ Give each technology a level from 1 to 9. The library already has levels with
 sources. For the others, use the rubric in
 [`../../core/readiness.md`](../../core/readiness.md): the highest level that a
 source you opened shows. Record the source's title, address and date.
+
+Open the library page of every technology that you score 4 or 5, and compare
+its level with the rubric. If the sources show another level, use yours and
+name the source.
+
+If a page blocks you, look for the same fact on an open page: the
+publisher's news, the regulator, the supplier, or the organization that
+uses it. A search result alone does not show a level.
 
 Never fill in a level from memory. If you find no evidence, leave the
 technology out and name it in `gaps`.
@@ -89,7 +100,8 @@ question. It belongs to the reader.
 - If the user wants to rank from nothing, leave `score` as `null`. The dots
   stay hollow until someone ranks them.
 
-For a score of 4 or 5, add `next`: one action small enough to start.
+For a score of 4 or 5, add `next`: one action small enough to start. It is
+optional for a 3.
 
 ## 7. Rings
 
@@ -101,7 +113,15 @@ Each ring has a consequence. The default:
 | Test | 4 to 6 | It works in trials. Run one test with an end date. |
 | Watch | 1 to 3 | It works in a lab at most. Write down what would change your mind. |
 
-Move the limits if this organization buys earlier or later than others.
+Readiness is how mature the technology is in the world. It does not say that
+this reader has tried it. So the rings answer "how far is it?", the score
+answers "does it matter to us?", and a technology with both is the one to act
+on.
+
+A ring that holds more than half of the technologies tells the reader
+nothing. Move the limits until the rings separate them. If the reader only
+wants things on the market, use 9 for "Buy", 8 for "Try here" and 1 for
+"Wait", and write what each one makes them do.
 
 ## 8. Build
 

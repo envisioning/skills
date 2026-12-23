@@ -45,8 +45,8 @@ async function rows(hub) {
 
 async function find() {
 	const hit = [...(await rows(flags.hub)).values()].filter((r) => {
-		const text = `${r.title} ${r.summary}`.toLowerCase();
-		return words.every((w) => text.includes(w.toLowerCase())) && r.trl >= (flags.min ?? 1) && r.trl <= (flags.max ?? 9);
+		const text = ` ${r.title} ${r.summary}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ");
+		return words.every((w) => text.includes(` ${w.toLowerCase()}`)) && r.trl >= (flags.min ?? 1) && r.trl <= (flags.max ?? 9);
 	});
 	for (const r of hit.sort((a, b) => b.trl - a.trl || a.title.localeCompare(b.title))) console.log(`${r.key}\t${r.trl}\t${r.title}\t${r.summary}`);
 	console.error(`${hit.length} technologies: key, readiness, title, summary`);
@@ -60,7 +60,7 @@ async function pick(keys) {
 		const r = all.get(key);
 		return {
 			id: key.replace("/", "-"), title: r.title, summary: r.summary, sector: "", readiness: r.trl, score: null, why: "", next: "", url: r.url,
-			sources: [{ url: r.url, title: "Envisioning", ...(r.date && { date: r.date }) }],
+			sources: [{ url: r.url, title: "Envisioning", date: r.date ?? `read ${new Date().toISOString().slice(0, 10)}` }],
 		};
 	});
 }
