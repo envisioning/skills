@@ -44,7 +44,7 @@ for (const i of items) {
 	must(Array.isArray(i.sources) && i.sources.length > 0 && i.sources.every((s) => /^https?:\/\//.test(s.url ?? "") && s.title), `${at}: needs a source with a title and an http(s) address`);
 	should((i.title ?? "").length <= 32, `${at}: long title, the radar may not have room for it`);
 	should(i.score == null || i.why, `${at}: has a score and no reason ("why")`);
-	should((i.sources ?? []).every((s) => s.date), `${at}: a source has no date`);
+	should((i.sources ?? []).every((s) => s.date), `${at}: a source has no date. Use the date of the page, or "read YYYY-MM-DD"`);
 }
 const share = (n) => n / Math.max(items.length, 1);
 for (const s of sectors) {
@@ -55,7 +55,9 @@ for (const s of sectors) {
 const most = (values) => Math.max(0, ...Object.values(Object.groupBy(values, String)).map((g) => g.length));
 should(share(most(items.map((i) => i.readiness))) <= 0.5, "more than half the items share one readiness level: check the levels");
 const ranked = items.filter((i) => i.score != null).map((i) => i.score);
-should(ranked.length < 6 || most(ranked) / ranked.length <= 0.5, "more than half the scores are the same: rank the items against each other");
+should(ranked.length < 6 || most(ranked) / ranked.length <= 1 / 3, "more than a third of the scores are the same: rank the items against each other");
+const held = rings.toSorted((a, b) => b.from - a.from).map((r, k, all) => [r.name, items.filter((i) => i.readiness >= r.from && (!k || i.readiness < all[k - 1].from)).length]);
+for (const [name, n] of held) should(share(n) <= 0.5, `ring "${name}" holds ${n} of ${items.length} items: move the limits so the rings separate them`);
 should(items.length >= 12, `${items.length} items: fine for a short list, thin for a landscape`);
 should(items.length <= 60, `${items.length} items: names will not fit beside the dots. Cut, or make one map per question`);
 should(!/dummy|lorem|example\.com|acme/i.test(JSON.stringify(map)), "looks like placeholder text is left");
@@ -63,8 +65,7 @@ should(!/dummy|lorem|example\.com|acme/i.test(JSON.stringify(map)), "looks like 
 for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 if (errors.length) process.exit(1);
-const spread = rings.toSorted((a, b) => b.from - a.from).map((r, k, all) => `${r.name} ${items.filter((i) => i.readiness >= r.from && (!k || i.readiness < all[k - 1].from)).length}`);
-console.log(`ok       ${items.length} items, ${ranked.length} ranked. ${spread.join(", ")}`);
+console.log(`ok       ${items.length} items, ${ranked.length} ranked. ${held.map((h) => h.join(" ")).join(", ")}`);
 if (!checkOnly) {
 	const out = args[1] ?? args[0].replace(/\.json$/, "") + ".html";
 	const template = readFileSync(new URL("../assets/template.html", import.meta.url), "utf8");

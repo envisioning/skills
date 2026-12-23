@@ -23,7 +23,7 @@
       "readiness": 7,
       "score": 3,
       "why": "One sentence that ties it to the reader's work.",
-      "next": "One action. Leave it out below a score of 3.",
+      "next": "One action. For a score of 4 or 5. Optional for a 3.",
       "url": "https://www.envisioning.com/technologies/flow-batteries",
       "sources": [{ "title": "Envisioning", "url": "https://www.envisioning.com/technologies/flow-batteries", "date": "2026-12-20" }]
     }
@@ -37,11 +37,12 @@
 
 | field | rule |
 | --- | --- |
-| `sectors` | 3 to 8, none empty |
+| `sectors` | 4 to 6 is best. The script accepts 3 to 8, none empty |
 | `rings` | 2 to 4. `from` is the lowest readiness level in the ring, and one ring starts at 1 |
+| `size` | the question that the score answers (`label`), and the words for a score of 1 (`low`) and 5 (`high`) |
 | `readiness` | whole number from 1 to 9, required |
 | `score` | whole number from 1 to 5, or `null` when nobody ranked it |
-| `sources` | at least one, each with a title and an http(s) address. Add the date |
+| `sources` | at least one, each with a title and an http(s) address. Add the date of the page, or `read YYYY-MM-DD` when the page has none |
 | `accent` | one `#rrggbb` colour. It marks the entries with a score of 4 or 5 |
 | `lang` | page language, such as `pt` |
 | `words` | replaces the labels: `rank`, `ready`, `of`, `source`, `sources`, `why`, `next`, `all`, `save`, `print`, `data`, `left`, `gaps`, `key` |
