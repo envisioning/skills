@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology map</title>
+<style>
+:root { color-scheme: light dark; --page:#fff; --ink:#2d2e38; --soft:#5c5f6d; --line:#d9d9de; --card:#f5f6f8; --panel:#1e1f27; --accent:#D6F249; --on-accent:#1e1f27; }
+@media (prefers-color-scheme: dark) { :root { --page:#25262e; --ink:#fff; --soft:#c0c3d1; --line:#4a4d5c; --card:#2f313b; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color:inherit; text-underline-offset:3px; }
+button { font:inherit; color:inherit; cursor:pointer; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; box-shadow:0 0 0 6px #2d2e38; }
+main { max-width:1280px; margin:0 auto; padding:40px 16px 64px; }
+header { max-width:800px; }
+h1 { margin:0; font-size:clamp(28px,4vw,40px); font-weight:300; line-height:1.12; letter-spacing:-.01em; text-wrap:balance; }
+header p { margin:12px 0 0; font-size:18px; color:var(--soft); }
+h2 { margin:28px 0 10px; font-size:20px; font-weight:500; display:flex; gap:10px; align-items:center; }
+h3 { margin:0; font-size:16px; font-weight:600; line-height:1.3; }
+.layout { display:grid; gap:32px; margin-top:32px; }
+.radar { background:var(--panel); color:#fff; border-radius:16px; padding:12px; }
+.radar svg { display:block; width:100%; height:auto; font-family:inherit; }
+.dot { cursor:pointer; }
+.key { margin:16px 0 0; padding:0; list-style:none; display:grid; gap:6px; font-size:14px; }
+.key b { font-weight:600; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { min-height:44px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:none; display:inline-flex; align-items:center; gap:8px; font-size:14px; }
+.chip:hover { border-color:var(--ink); }
+.chip[aria-pressed=true] { background:var(--ink); color:var(--page); border-color:var(--ink); }
+.count { min-width:24px; height:24px; padding:0 6px; border-radius:12px; border:1px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:500; line-height:1; }
+.ring-does { margin:0 0 12px; color:var(--soft); }
+.cards { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.card { background:var(--card); border:1px solid transparent; border-radius:12px; padding:14px; scroll-margin:16px; }
+.card.on { border-color:var(--ink); }
+.top { display:flex; gap:10px; }
+.num { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid var(--soft); display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; }
+.ranked .num { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.meta { margin:2px 0 0; font-size:14px; color:var(--soft); }
+.date { white-space:nowrap; }
+.card > p { margin:8px 0 0; font-size:15px; }
+.card > p span { color:var(--soft); }
+.rank { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; margin-top:8px; font-size:14px; }
+.rank div { display:flex; margin-left:-5px; }
+.rank button { width:42px; height:44px; padding:0; border:0; background:none; display:grid; place-items:center; }
+.rank button span { width:32px; height:32px; border-radius:7px; display:grid; place-items:center; background:color-mix(in srgb, var(--ink) 10%, transparent); }
+.rank button:hover span { background:color-mix(in srgb, var(--ink) 24%, transparent); }
+.rank button.fill span { background:var(--accent); color:var(--on-accent); font-weight:600; }
+footer { margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--soft); max-width:800px; }
+footer p, footer ul { margin:0 0 10px; }
+footer ul { padding-left:18px; }
+@media (min-width:960px) { main { padding:56px 32px 80px; } .layout { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:40px; } .stick { position:sticky; top:20px; } .list section:first-child h2 { margin-top:0; } }
+@media (prefers-reduced-motion: no-preference) { .dot circle { transition:r .25s; } }
+@media print { :root { --page:#fff; --ink:#2d2e38; --soft:#5c5f6d; --line:#d9d9de; --card:#fff; } .bar, .actions { display:none; } .radar { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .stick { position:static; } .layout { display:block; } .card { break-inside:avoid; border-color:var(--line); } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="application/json" id="map">{"title":"Technologies for a power distribution grid","question":"The grid is full in places and demand keeps growing. What should an operator use, test or only follow?","reader":"For the planning team of an electricity distribution operator","date":"2026-12-23","accent":"#D6F249","sectors":[{"id":"lines","label":"Lines and substations"},{"id":"control","label":"Grid control"},{"id":"storage","label":"Storage"},{"id":"demand","label":"Flexible demand"},{"id":"supply","label":"New supply"}],"rings":[{"name":"Act","from":7,"does":"It works in the field. Give it a budget and an owner."},{"name":"Test","from":4,"does":"It works in trials. Run one test with an end date."},{"name":"Watch","from":1,"does":"It works in a lab at most. Write down what would change your mind."}],"size":{"label":"How much does it matter here?","low":"a little","high":"a lot"},"items":[{"id":"dynamic-line-rating-dlr","title":"Dynamic Line Rating","summary":"Real-time transmission line capacity adjusted by weather, increasing grid flexibility.","sector":"lines","readiness":8,"score":5,"why":"It frees capacity on lines you already own, without a new permit.","next":"Pick the most congested line and fit sensors on it.","url":"https://www.envisioning.com/technologies/dynamic-line-rating-dlr","sources":[{"url":"https://www.envisioning.com/technologies/dynamic-line-rating-dlr","title":"Envisioning","date":"2026-12-20"}]},{"id":"hvdc-supergrids","title":"HVDC Supergrids","summary":"HVDC supergrids enable efficient long-distance power transmission, connecting renewable energy sources to demand centers.","sector":"lines","readiness":8,"score":2,"why":"It matters for power that crosses countries. That is a decision for the transmission operator.","url":"https://www.envisioning.com/technologies/hvdc-supergrids","sources":[{"url":"https://www.envisioning.com/technologies/hvdc-supergrids","title":"Envisioning","date":"2026-12-20"}]},{"id":"solid-state-transformers","title":"Solid-State Transformers","summary":"Semiconductor transformers for precise grid voltage control and bidirectional power flow.","sector":"lines","readiness":5,"score":3,"why":"One device could replace several in a crowded substation.","next":"Follow a field trial by another operator before you buy.","url":"https://www.envisioning.com/technologies/solid-state-transformers","sources":[{"url":"https://www.envisioning.com/technologies/solid-state-transformers","title":"Envisioning","date":"2026-12-20"}]},{"id":"high-temperature-superconductivity","title":"Superconducting Cables","summary":"Cables with zero electrical resistance when cooled with liquid nitrogen.","sector":"lines","readiness":6,"score":2,"why":"It carries more power through a narrow street, but it needs cooling all the time.","url":"https://www.envisioning.com/technologies/high-temperature-superconductivity","sources":[{"url":"https://www.envisioning.com/technologies/high-temperature-superconductivity","title":"Envisioning","date":"2026-12-20"}]},{"id":"ai-demand-forecasting-load-prediction","title":"AI Demand Forecasting","summary":"AI models predict electricity demand using diverse data for grid operators and utilities.","sector":"control","readiness":8,"score":5,"why":"Every other decision on this map needs a good forecast of load.","next":"Run it beside your present forecast for one winter and compare the errors.","url":"https://www.envisioning.com/technologies/ai-demand-forecasting-load-prediction","sources":[{"url":"https://www.envisioning.com/technologies/ai-demand-forecasting-load-prediction","title":"Envisioning","date":"2026-12-20"}]},{"id":"self-healing-grid-algorithms","title":"Self-Healing Grid","summary":"AI grid algorithms autonomously detect faults, reroute power, and restore service in milliseconds.","sector":"control","readiness":7,"score":4,"why":"It shortens outages, and outage time is what customers notice.","next":"Start where switches can already be operated remotely.","url":"https://www.envisioning.com/technologies/self-healing-grid-algorithms","sources":[{"url":"https://www.envisioning.com/technologies/self-healing-grid-algorithms","title":"Envisioning","date":"2026-12-20"}]},{"id":"grid-forming-inverters","title":"Grid-Forming Inverters","summary":"Inverters actively set grid voltage/frequency, emulating synchronous generators for stability.","sector":"control","readiness":6,"score":5,"why":"The grid loses its natural stability as large power plants close.","next":"Ask for it in the next battery or solar connection contract.","url":"https://www.envisioning.com/technologies/grid-forming-inverters","sources":[{"url":"https://www.envisioning.com/technologies/grid-forming-inverters","title":"Envisioning","date":"2026-12-20"}]},{"id":"grid-digital-twins","title":"Grid Digital Twins","summary":"Virtual grid replicas mirroring real-time conditions for testing and optimization.","sector":"control","readiness":6,"score":3,"why":"It lets planners test a connection before they approve it.","next":"Model one district with a long connection queue.","url":"https://www.envisioning.com/technologies/grid-digital-twins","sources":[{"url":"https://www.envisioning.com/technologies/grid-digital-twins","title":"Envisioning","date":"2026-12-20"}]},{"id":"autonomous-grid-orchestration","title":"Autonomous Grid Control","summary":"AI grid control for renewables, storage, and demand.","sector":"control","readiness":5,"score":2,"why":"It depends on forecasting and remote switching, so those come first.","url":"https://www.envisioning.com/technologies/autonomous-grid-orchestration","sources":[{"url":"https://www.envisioning.com/technologies/autonomous-grid-orchestration","title":"Envisioning","date":"2026-12-20"}]},{"id":"quantum-grid-optimization","title":"Quantum Grid Optimization","summary":"Quantum computing for electricity grid optimization and balancing.","sector":"control","readiness":4,"score":1,"why":"Ordinary computers still solve the planning problems that an operator has.","url":"https://www.envisioning.com/technologies/quantum-grid-optimization","sources":[{"url":"https://www.envisioning.com/technologies/quantum-grid-optimization","title":"Envisioning","date":"2026-12-20"}]},{"id":"flow-batteries","title":"Flow Batteries","summary":"Liquid electrolyte batteries decoupling power and energy for long-duration grid storage.","sector":"storage","readiness":7,"score":3,"why":"They can store more hours of energy without adding more power equipment.","next":"Compare one with lithium at a site that needs long storage.","url":"https://www.envisioning.com/technologies/flow-batteries","sources":[{"url":"https://www.envisioning.com/technologies/flow-batteries","title":"Envisioning","date":"2026-12-20"}]},{"id":"flywheel-energy-storage","title":"Flywheel Storage","summary":"Stores energy as kinetic energy in a spinning rotor for grid frequency regulation.","sector":"storage","readiness":7,"score":2,"why":"It handles seconds and minutes. Most congestion lasts for hours.","url":"https://www.envisioning.com/technologies/flywheel-energy-storage","sources":[{"url":"https://www.envisioning.com/technologies/flywheel-energy-storage","title":"Envisioning","date":"2026-12-20"}]},{"id":"gravity-battery","title":"Gravity Battery","summary":"Stores energy by lifting mass and releasing it to generate power on demand.","sector":"storage","readiness":6,"score":1,"why":"It needs height or a shaft, and few substations have one.","url":"https://www.envisioning.com/technologies/gravity-battery","sources":[{"url":"https://www.envisioning.com/technologies/gravity-battery","title":"Envisioning","date":"2026-12-20"}]},{"id":"sodium-ion-battery-cell-development","title":"Sodium-Ion Batteries","summary":"Rechargeable batteries that use sodium ions instead of lithium as the charge carrier.","sector":"storage","readiness":5,"score":4,"why":"It avoids lithium, and a battery at a substation does not have to be light.","next":"Ask battery suppliers for a sodium-ion quote next to the lithium one.","url":"https://www.envisioning.com/technologies/sodium-ion-battery-cell-development","sources":[{"url":"https://www.envisioning.com/technologies/sodium-ion-battery-cell-development","title":"Envisioning","date":"2026-12-20"}]},{"id":"solid-state-batteries","title":"Solid-State Batteries","summary":"Solid-state batteries use solid electrolytes for safer, higher-density energy storage.","sector":"storage","readiness":5,"score":2,"why":"The gain is energy in a small, light pack. Cars need that more than substations do.","url":"https://www.envisioning.com/technologies/solid-state-batteries","sources":[{"url":"https://www.envisioning.com/technologies/solid-state-batteries","title":"Envisioning","date":"2026-12-20"}]},{"id":"virtual-power-plants","title":"Virtual Power Plants","summary":"Aggregated distributed energy assets managed as a single power source.","sector":"demand","readiness":8,"score":5,"why":"It pays customers to move their use, which can postpone a new cable.","next":"Buy flexibility for one congested area through a tender.","url":"https://www.envisioning.com/technologies/virtual-power-plants","sources":[{"url":"https://www.envisioning.com/technologies/virtual-power-plants","title":"Envisioning","date":"2026-12-20"}]},{"id":"vehicle-to-grid","title":"Vehicle-to-Grid","summary":"EVs supply power back to the grid via bidirectional charging.","sector":"demand","readiness":7,"score":4,"why":"The cars arrive on the grid with or without a plan for them.","next":"Test it with one fleet that parks at the same place every night.","url":"https://www.envisioning.com/technologies/vehicle-to-grid","sources":[{"url":"https://www.envisioning.com/technologies/vehicle-to-grid","title":"Envisioning","date":"2026-12-20"}]},{"id":"industrial-demand-flexibility","title":"Industrial Demand Flexibility","summary":"Energy-intensive facilities modulate power use to balance the grid and cut costs.","sector":"demand","readiness":7,"score":4,"why":"A few large customers can move more load than thousands of homes.","next":"Ask the ten largest customers what they can shift.","url":"https://www.envisioning.com/technologies/industrial-demand-flexibility","sources":[{"url":"https://www.envisioning.com/technologies/industrial-demand-flexibility","title":"Envisioning","date":"2026-12-20"}]},{"id":"transactive-energy-platforms","title":"Local Energy Markets","summary":"Market-based coordination of grid supply and demand via real-time price signals.","sector":"demand","readiness":6,"score":2,"why":"Prices by the street need rules that most regulators have not written.","url":"https://www.envisioning.com/technologies/transactive-energy-platforms","sources":[{"url":"https://www.envisioning.com/technologies/transactive-energy-platforms","title":"Envisioning","date":"2026-12-20"}]},{"id":"resilient-microgrids","title":"Resilient Microgrids","summary":"Self-contained power systems that disconnect from the main grid during outages.","sector":"demand","readiness":8,"score":3,"why":"Hospitals and water works want to keep running when the grid fails.","next":"Set one connection standard for sites that want to run alone.","url":"https://www.envisioning.com/technologies/resilient-microgrids","sources":[{"url":"https://www.envisioning.com/technologies/resilient-microgrids","title":"Envisioning","date":"2026-12-20"}]},{"id":"perovskite-silicon-tandem-solar-cells","title":"Tandem Solar Cells","summary":"Solar cells that stack a perovskite layer on a silicon cell to exceed the efficiency limit of single-junction silicon.","sector":"supply","readiness":8,"score":3,"why":"More power from the same roof means more power going back into the street.","next":"Add it to the load scenarios for solar districts.","url":"https://www.envisioning.com/technologies/perovskite-silicon-tandem-solar-cells","sources":[{"url":"https://www.envisioning.com/technologies/perovskite-silicon-tandem-solar-cells","title":"Envisioning","date":"2026-12-20"}]},{"id":"small-modular-reactors","title":"Small Modular Reactors","summary":"Factory-built nuclear reactors for flexible grid deployment, with early deployments underway.","sector":"supply","readiness":8,"score":2,"why":"It would connect at high voltage, outside the distribution network.","url":"https://www.envisioning.com/technologies/small-modular-reactors","sources":[{"url":"https://www.envisioning.com/technologies/small-modular-reactors","title":"Envisioning","date":"2026-12-20"}]},{"id":"floating-offshore-wind","title":"Floating Offshore Wind","summary":"Wind turbines on floating platforms, for water too deep for a fixed foundation.","sector":"supply","readiness":5,"score":2,"why":"It lands on the coast at high voltage. Coastal operators should score it higher.","url":"https://www.envisioning.com/technologies/floating-offshore-wind","sources":[{"url":"https://www.envisioning.com/technologies/floating-offshore-wind","title":"Envisioning","date":"2026-12-20"}]},{"id":"superhot-rock-geothermal-energy","title":"Superhot Rock Geothermal","summary":"Power from rock so hot that water in it becomes supercritical and carries more energy per well.","sector":"supply","readiness":3,"score":1,"why":"Nobody can say yet where it could be built.","url":"https://www.envisioning.com/technologies/superhot-rock-geothermal-energy","sources":[{"url":"https://www.envisioning.com/technologies/superhot-rock-geothermal-energy","title":"Envisioning","date":"2026-12-20"}]},{"id":"nuclear-fusion-reactors","title":"Nuclear Fusion Reactors","summary":"Fusion reactors for grid power, with commercial timelines moving earlier.","sector":"supply","readiness":3,"score":1,"why":"No plant has sent fusion power to a grid.","url":"https://www.envisioning.com/technologies/nuclear-fusion-reactors","sources":[{"url":"https://www.envisioning.com/technologies/nuclear-fusion-reactors","title":"Envisioning","date":"2026-12-20"}]}],"rejected":[{"title":"Ultra-High Voltage DC Transmission","reason":"the same choice as HVDC Supergrids for this reader."},{"title":"Advanced Geothermal Systems","reason":"a supply project, with no part for the distribution operator."}],"gaps":["Cybersecurity of remote switching has no entry on this map.","Costs are not on this map. Ask suppliers before you decide."],"method":"Readiness and summaries come from the Envisioning library. The ranking and its reasons are our example for a distribution operator, not a measurement. Change them to fit your grid.","credits":[{"title":"Envisioning open research","url":"https://www.envisioning.com/technologies","licence":"CC BY 4.0"}]}</script>
+<script>
+(() => {
+  const map = JSON.parse(document.getElementById("map").textContent);
+  const root = document.documentElement;
+  const NS = "http://www.w3.org/2000/svg";
+  /* Text goes in as text nodes, and only http(s) links become links: the data can come from anywhere. */
+  const add = (el, kids) => { for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k); return el; };
+  const h = (tag, props = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : v != null && el.setAttribute(k, v);
+    return add(el, kids);
+  };
+  const s = (tag, props = {}, ...kids) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(props)) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v);
+    return add(el, kids);
+  };
+  const link = (url, text) => /^https?:\/\//.test(url || "") ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text) : text;
+
+  if (/^#[0-9a-f]{6}$/i.test(map.accent || "")) {
+    root.style.setProperty("--accent", map.accent);
+    const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(map.accent.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
+    root.style.setProperty("--on-accent", .2126 * r + .7152 * g + .0722 * b > .2 ? "#1e1f27" : "#ffffff");
+  }
+  if (map.lang) root.lang = map.lang;
+  document.title = map.title;
+
+  const T = { rank: "How much does it matter?", ready: "Readiness", of: "of 9", source: "Source", sources: "Sources", why: "Why", next: "Next", all: "All", save: "Save the map with your ranking", print: "Print", data: "Data", left: "Left out", gaps: "Still missing" };
+  const rings = [...map.rings].sort((a, b) => b.from - a.from);
+  const size = { label: (map.words || {}).rank || T.rank, low: "a little", high: "a lot", ...(map.size || {}) };
+  T.key = [["Direction", "the part of the work it belongs to."],
+    ["Distance", "readiness, from 1 (a principle) at the edge to 9 (routine use) in the middle."],
+    ["Size", `${size.label} 1 is ${size.low}, 5 is ${size.high}. The coloured dots have a 4 or a 5. A hollow dot has no rank yet.`]];
+  Object.assign(T, map.words);
+  const ringIndex = (t) => rings.findIndex((r) => t >= r.from);
+  const items = rings.flatMap((_, k) => map.items.filter((i) => ringIndex(i.readiness) === k).sort((a, b) => (b.score || 0) - (a.score || 0) || b.readiness - a.readiness || a.title.localeCompare(b.title)));
+  items.forEach((item, n) => { item.n = n + 1; });
+  const sectorOf = (item) => map.sectors.findIndex((x) => x.id === item.sector);
+
+  const KEY = "technology-map:" + map.title + ":" + map.date;
+  const score = Object.fromEntries(items.map((i) => [i.id, i.score || 0]));
+  try { for (const [id, v] of Object.entries(JSON.parse(localStorage.getItem(KEY) || "{}"))) if (id in score) score[id] = v; } catch {}
+
+  let current = null, sector = null;
+
+  /* ---- radar ---- */
+  const holder = h("div", { class: "radar" });
+  function layout(W) {
+    const C = W / 2, R = C - 24, unit = Math.max(.8, Math.min(1.1, W / 640));
+    /* Ring area follows how many items it holds, so a full ring gets room. Order inside is by readiness. */
+    const weight = rings.map((_, k) => items.filter((i) => ringIndex(i.readiness) === k).length + items.length / 6 + 1);
+    const total = weight.reduce((a, b) => a + b, 0);
+    let sum = 0;
+    const edge = weight.map((w) => R * Math.sqrt((sum += w) / total));
+    const span = (2 * Math.PI) / map.sectors.length;
+    const dots = items.map((item) => {
+      const k = ringIndex(item.readiness), hi = k ? rings[k - 1].from - 1 : 9, n = hi - rings[k].from + 1;
+      const inner = k ? edge[k - 1] : 0, band = (edge[k] - inner) / n, mid = inner + band * (hi - item.readiness + .5);
+      const peers = items.filter((o) => o.sector === item.sector), at = peers.indexOf(item);
+      const start = sectorOf(item) * span - Math.PI / 2;
+      const pad = 15 * unit;
+      return { item, r: Math.max(mid, pad * 1.3), lo: Math.max(inner + pad * .75, mid - band * .5), up: Math.min(edge[k] - pad * .75, mid + band * .5), a: start + span * (((at * .618 + .3) % 1) * .8 + .1), start, end: start + span, pad };
+    });
+    for (let step = 0; step < 400; step++) {
+      for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
+        const p = dots[i], q = dots[j];
+        const dx = Math.cos(q.a) * q.r - Math.cos(p.a) * p.r, dy = Math.sin(q.a) * q.r - Math.sin(p.a) * p.r;
+        const d = Math.hypot(dx, dy) || .01, need = (p.pad + q.pad) * 1.25;
+        if (d >= need) continue;
+        const push = (need - d) * .25;
+        for (const [o, sign] of [[p, -1], [q, 1]]) {
+          const ux = (dx / d) * sign, uy = (dy / d) * sign;
+          o.r += push * (ux * Math.cos(o.a) + uy * Math.sin(o.a));
+          o.a += (push * (uy * Math.cos(o.a) - ux * Math.sin(o.a))) / Math.max(o.r, 20);
+        }
+      }
+      for (const o of dots) {
+        o.r = o.lo < o.up ? Math.min(o.up, Math.max(o.lo, o.r)) : (o.lo + o.up) / 2;
+        const gap = Math.min(span * .42, (o.pad * 1.05) / Math.max(o.r, 1));
+        o.a = Math.min(o.end - gap, Math.max(o.start + gap, o.a));
+      }
+    }
+    for (const o of dots) { o.x = C + Math.cos(o.a) * o.r; o.y = C + Math.sin(o.a) * o.r; }
+    return { C, R, unit, edge, span, dots };
+  }
+
+  let box = null;
+  const radiusOf = (id) => (score[id] ? 9.5 + score[id] * 2.1 : 10) * box.unit;
+  function draw() {
+    const W = Math.round(holder.clientWidth - 24);
+    if (W < 200) return;
+    if (!box || box.W !== W) box = { W, ...layout(W) };
+    const { C, R, edge, span, dots, unit } = box;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${W}`, role: "img", "aria-label": `${map.title}. ${items.length} technologies. The list has the same facts.` });
+    [...edge].reverse().forEach((r, i) => svg.append(s("circle", { cx: C, cy: C, r, fill: "#fff", "fill-opacity": .035, stroke: "#fff", "stroke-opacity": .18 + i * .07 })));
+    const pt = (a, r) => `${(C + Math.cos(a) * r).toFixed(1)} ${(C + Math.sin(a) * r).toFixed(1)}`;
+    map.sectors.forEach((sec, i) => {
+      const a = i * span - Math.PI / 2, b = a + span, mid = (a + b) / 2, under = Math.sin(mid) > .01;
+      if (map.sectors.length > 1) svg.append(s("path", { d: `M${C} ${C}L${pt(a, R)}`, stroke: "#fff", "stroke-opacity": .16 }));
+      const r = under ? R + 17 : R + 8, id = "arc" + i, large = span > Math.PI ? 1 : 0;
+      svg.append(s("path", { id, fill: "none", d: under ? `M${pt(b, r)}A${r} ${r} 0 ${large} 0 ${pt(a, r)}` : `M${pt(a, r)}A${r} ${r} 0 ${large} 1 ${pt(b, r)}` }));
+      svg.append(s("text", { fill: "#fff", "font-size": 13.5, "font-weight": 500, "text-anchor": "middle", "fill-opacity": sector && sector !== sec.id ? .45 : 1 }, s("textPath", { href: "#" + id, startOffset: "50%" }, sec.label)));
+    });
+
+    const shown = (o) => !sector || o.item.sector === sector;
+    const taken = dots.map((o) => { const r = radiusOf(o.item.id) + 1; return [o.x - r, o.y - r, o.x + r, o.y + r]; });
+    rings.forEach((r, k) => {
+      const y = C - edge[k] + 15, w = r.name.length * 7 + 8;
+      const x = C + 5;
+      taken.push([x, y - 12, x + w, y + 4]);
+      svg.append(s("text", { x, y, "font-size": 12.5, fill: "#fff", "fill-opacity": .72 }, r.name));
+    });
+    /* A name goes beside its dot where it fits. The number is always in the dot, and the list has every name. */
+    const pen = document.createElement("canvas").getContext("2d");
+    pen.font = "500 12px " + getComputedStyle(document.body).fontFamily;
+    const wide = (line) => pen.measureText(line).width;
+    /* One line, or the two halves that come out most even. */
+    const shapes = (title) => {
+      const words = title.split(" "), cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
+      const best = cuts.sort((a, b) => Math.max(...a.map(wide)) - Math.max(...b.map(wide)))[0];
+      return best ? [[title], best] : [[title]];
+    };
+    const names = [];
+    for (const o of [...dots].sort((p, q) => (q.item.id === current) - (p.item.id === current) || score[q.item.id] - score[p.item.id] || p.item.n - q.item.n)) {
+      if (!shown(o)) continue;
+      const r = radiusOf(o.item.id) + 5, d = r * .72, own = taken[dots.indexOf(o)];
+      place: for (const lines of shapes(o.item.title)) {
+        const w = Math.max(...lines.map(wide)), tall = lines.length * 14, mid = o.y - tall / 2 + 11;
+        const side = [[o.x + r, mid, "start"], [o.x - r, mid, "end"]];
+        const spots = [...(o.x < C ? side.reverse() : side), [o.x, o.y + r + 10, "middle"], [o.x, o.y - r - tall + 13, "middle"],
+          [o.x + d, o.y + d + 9, "start"], [o.x - d, o.y + d + 9, "end"], [o.x + d, o.y - d - tall + 12, "start"], [o.x - d, o.y - d - tall + 12, "end"]];
+        for (const [x, y, anchor] of spots) {
+          const left = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2, b = [left - 2, y - 11, left + w + 2, y - 11 + tall + 1];
+          if ([[0, 1], [2, 1], [0, 3], [2, 3]].some(([i, j]) => Math.hypot(b[i] - C, b[j] - C) > R - 2)) continue;
+          if (taken.some((z) => z !== own && b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1])) continue;
+          taken.push(b);
+          names.push(s("text", { "text-anchor": anchor, "font-size": 12, "font-weight": 500, fill: "#fff" }, lines.map((line, i) => s("tspan", { x, y: y + i * 14 }, line))));
+          break place;
+        }
+      }
+    }
+    for (const o of [...dots].sort((p, q) => score[q.item.id] - score[p.item.id])) {
+      const { id, title, n } = o.item, v = score[id], lit = shown(o);
+      svg.append(s("g", { class: "dot", opacity: lit ? 1 : .25, onclick: () => select(id, true) },
+        s("title", {}, title),
+        s("circle", { cx: o.x, cy: o.y, r: radiusOf(id), fill: v > 3 ? "var(--accent)" : v ? "#c0c3d1" : "#1e1f27", stroke: id === current ? "#fff" : v ? "#1e1f27" : "#c0c3d1", "stroke-width": id === current ? 3 : 1.5 }),
+        s("text", { x: o.x, y: o.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: v > 3 ? "var(--on-accent)" : v ? "#1e1f27" : "#fff" }, String(n))));
+    }
+    svg.append(...names);
+    holder.replaceChildren(svg);
+  }
+
+  /* ---- cards ---- */
+  const cards = {};
+  function paint(id) {
+    const el = cards[id];
+    el.classList.toggle("ranked", score[id] > 3);
+    el.classList.toggle("on", id === current);
+    el.querySelectorAll(".rank button").forEach((b, i) => { b.classList.toggle("fill", i < score[id]); b.setAttribute("aria-pressed", String(i + 1 === score[id])); });
+  }
+  function select(id, go) {
+    const before = current;
+    current = id;
+    if (before) paint(before);
+    paint(id);
+    draw();
+    if (go) {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      cards[id].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+      cards[id].focus({ preventScroll: true });
+    }
+  }
+  function rank(id, v) {
+    score[id] = score[id] === v ? 0 : v;
+    try { localStorage.setItem(KEY, JSON.stringify(score)); } catch {}
+    select(id);
+  }
+  const card = (item) => cards[item.id] = h("li", { class: "card", tabindex: "-1" },
+    h("div", { class: "top" }, h("span", { class: "num", "aria-hidden": "true" }, String(item.n)),
+      h("div", {}, h("h3", {}, link(item.url, item.title)), h("p", { class: "meta" }, `${map.sectors[sectorOf(item)].label}. ${T.ready} ${item.readiness} ${T.of}. ${item.sources.length > 1 ? T.sources : T.source}: `, item.sources.flatMap((src, i) => [i ? ", " : "", link(src.url, src.title), src.date && [" ", h("span", { class: "date" }, `(${src.date})`)]])))),
+    h("p", {}, item.summary),
+    item.why && h("p", {}, h("span", {}, T.why + ": "), item.why),
+    item.next && h("p", {}, h("span", {}, T.next + ": "), item.next),
+    h("div", { class: "rank" }, h("span", {}, size.label),
+      h("div", { role: "group", "aria-label": `${item.title}: ${size.label} 1 ${size.low}, 5 ${size.high}` }, [1, 2, 3, 4, 5].map((v) => h("button", { type: "button", "aria-label": String(v), onclick: () => rank(item.id, v) }, h("span", {}, String(v)))))));
+
+  const list = h("div", { class: "list" });
+  const lists = rings.map((ring, k) => {
+    const own = items.filter((i) => ringIndex(i.readiness) === k);
+    const count = h("span", { class: "count" }), section = h("section", {}, h("h2", {}, ring.name, count), h("p", { class: "ring-does" }, ring.does), h("ul", { class: "cards" }, own.map(card)));
+    list.append(section);
+    return { own, count, section };
+  });
+  const chips = [null, ...map.sectors].map((sec) => h("button", { type: "button", class: "chip", onclick: () => { sector = sec && sector !== sec.id ? sec.id : null; filter(); } },
+    sec ? sec.label : T.all, h("span", { class: "count" }, String(sec ? items.filter((i) => i.sector === sec.id).length : items.length))));
+  function filter() {
+    chips.forEach((c, i) => c.setAttribute("aria-pressed", String((i ? map.sectors[i - 1].id : null) === sector)));
+    for (const { own, count, section } of lists) {
+      const seen = own.filter((i) => !sector || i.sector === sector);
+      own.forEach((i) => { cards[i.id].hidden = !seen.includes(i); });
+      count.textContent = seen.length;
+      section.hidden = !seen.length;
+    }
+    draw();
+  }
+  function save() {
+    const out = { ...map, items: map.items.map(({ n, ...i }) => ({ ...i, score: score[i.id] || null })) };
+    const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" })), download: "map.json" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const note = (label, rows) => rows && rows.length ? [h("p", {}, label + ":"), h("ul", {}, rows.map((r) => h("li", {}, typeof r === "string" ? r : r.title ? `${r.title}: ${r.reason}` : r.description)))] : [];
+
+  document.getElementById("app").append(
+    h("header", {}, h("h1", {}, map.title), h("p", {}, map.question), h("p", { style: "font-size:14px" }, [map.reader, map.date].filter(Boolean).join(", "))),
+    h("div", { class: "layout" },
+      h("div", { class: "stick" }, holder,
+        h("ul", { class: "key" },
+          T.key.map(([label, text]) => h("li", {}, h("b", {}, label + ": "), text)))),
+      h("div", {}, h("div", { class: "bar", role: "group", "aria-label": "Show", style: "margin-bottom:24px" }, chips), list,
+        h("div", { class: "bar actions", style: "margin-top:24px" }, h("button", { type: "button", class: "chip", onclick: save }, T.save), h("button", { type: "button", class: "chip", onclick: () => print() }, T.print)))),
+    h("footer", {}, map.method && h("p", {}, map.method), note(T.left, map.rejected), note(T.gaps, map.gaps), (map.credits || []).length > 0 && h("p", {}, T.data + ": ", map.credits.flatMap((c, i) => [i ? ", " : "", link(c.url, c.title), c.licence ? ` (${c.licence})` : ""]))));
+  items.forEach((i) => paint(i.id));
+  filter();
+  new ResizeObserver(draw).observe(holder);
+})();
+</script>
+</body>
+</html>

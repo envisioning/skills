@@ -1,12 +1,59 @@
 {
   "name": "envisioning",
-  "owner": { "name": "Envisioning", "url": "https://envisioning.com" },
+  "description": "Agent skills and plugins from Envisioning.",
+  "owner": {
+    "name": "Envisioning",
+    "url": "https://www.envisioning.com"
+  },
   "plugins": [
     {
       "name": "envisioning",
       "source": "./",
-      "description": "Foresight methods as skills: scope, scan, ground, structure, project, stress-test, report.",
-      "version": "0.1.0"
+      "description": "Make technology maps, run scans, structure and stress-test what you find, design the page, and use Envisioning's open research.",
+      "category": "research",
+      "tags": [
+        "technology radar",
+        "technology map",
+        "foresight",
+        "information design",
+        "open data"
+      ]
+    },
+    {
+      "name": "envisioning-foresight",
+      "source": {
+        "source": "github",
+        "repo": "envisioning/foresight-skill"
+      },
+      "description": "Run Envisioning's foresight method and check forecasts against graded past forecasts, citing envisioning.com research.",
+      "category": "research"
+    },
+    {
+      "name": "envisioning-research-data",
+      "source": {
+        "source": "github",
+        "repo": "envisioning/research-data-skill"
+      },
+      "description": "Build research datasets a reader can trust: measured and judged values, scoring with agreement checks, sources, texts, plain JSON.",
+      "category": "research"
+    },
+    {
+      "name": "envisioning-explainer",
+      "source": {
+        "source": "github",
+        "repo": "envisioning/explainer-skill"
+      },
+      "description": "Draw short animated explainers of how a technology works, with a drawing kit, a rule check and a grading rubric.",
+      "category": "design"
+    },
+    {
+      "name": "envisioning-coding-for-non-coders",
+      "source": {
+        "source": "github",
+        "repo": "envisioning/coding-for-non-coders-skill"
+      },
+      "description": "A coach that takes a person who does not code from an idea to a working prototype.",
+      "category": "learning"
     }
   ]
 }

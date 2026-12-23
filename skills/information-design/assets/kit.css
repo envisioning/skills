@@ -1,0 +1,48 @@
+/* A base for data pages. Set --accent to the brand colour, and --on-accent to the text on it.
+   The accent marks one thing on the page. Everything else is ink, soft ink and lines. */
+:root {
+  color-scheme: light dark;
+  --accent: #d6f249; --on-accent: #1e1f27;
+  --page: #ffffff; --ink: #2d2e38; --soft: #5c5f6d; --line: #d9d9de; --card: #f5f6f8;
+  --panel: #1e1f27; --panel-ink: #ffffff; --panel-soft: #c0c3d1; --panel-line: #4a4d5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #25262e; --ink: #ffffff; --soft: #c0c3d1; --line: #4a4d5c; --card: #2f313b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1152px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 32px); }
+h1 { margin: 0; max-width: 20em; font-size: clamp(28px, 4vw, 40px); font-weight: 300; line-height: 1.12; text-wrap: balance; }
+h2 { margin: 48px 0 12px; font-size: 20px; font-weight: 500; line-height: 1.25; }
+p { max-width: 65ch; margin: 0 0 16px; }
+.lead { margin-top: 12px; font-size: 18px; color: var(--soft); }
+.source { font-size: 14px; color: var(--soft); }
+a { color: inherit; text-underline-offset: 3px; }
+
+/* Data sits on a dark panel in both modes, so the accent always has contrast. */
+.panel { padding: 16px; border-radius: 16px; background: var(--panel); color: var(--panel-ink); }
+.panel .source { color: var(--panel-soft); }
+
+/* Sorted bars: <li style="--v:.72"><span>Name</span><b>72</b></li>. Add class "on" to the subject. */
+.bars { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.bars b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.bars li::after { content: ""; grid-column: 1 / -1; height: 10px; width: calc(var(--v) * 100%); border-radius: 3px; background: var(--soft); }
+.panel .bars li::after { background: var(--panel-soft); }
+.bars li.on::after, .panel .bars li.on::after { background: var(--accent); }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 500; color: var(--soft); }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+.count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border: 1px solid currentColor; border-radius: 12px; font-size: 12px; font-weight: 500; line-height: 1; }
+
+button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:hover { border-color: currentColor; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 6px var(--panel); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; } button { display: none; } }

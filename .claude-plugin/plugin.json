@@ -1,9 +1,24 @@
 {
   "name": "envisioning",
-  "version": "0.1.0",
-  "description": "Foresight methods as skills: sense signals, project futures, stress-test plans, make deliverables. Works standalone; grounds and persists through the Envisioning MCP when connected.",
-  "author": { "name": "Envisioning", "url": "https://envisioning.com" },
-  "homepage": "https://github.com/envisioning/skills",
+  "version": "0.2.0",
+  "description": "Make technology maps, run scans, structure and stress-test what you find, design the page, and use Envisioning's open research.",
+  "author": {
+    "name": "Envisioning",
+    "url": "https://envisioning.com"
+  },
+  "homepage": "https://www.envisioning.com/docs/assistants/skills",
   "license": "MIT",
-  "keywords": ["foresight", "futures", "signals", "scenarios", "strategy"]
+  "keywords": [
+    "technology radar",
+    "technology map",
+    "information design",
+    "data visualization",
+    "technology readiness level",
+    "foresight",
+    "futures",
+    "signals",
+    "scenarios",
+    "strategy"
+  ],
+  "repository": "https://github.com/envisioning/skills"
 }
