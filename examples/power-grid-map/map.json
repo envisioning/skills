@@ -1,0 +1,513 @@
+{
+  "title": "Technologies for a power distribution grid",
+  "question": "The grid is full in places and demand keeps growing. What should an operator use, test or only follow?",
+  "reader": "For the planning team of an electricity distribution operator",
+  "date": "2026-12-23",
+  "accent": "#D6F249",
+  "sectors": [
+    {
+      "id": "lines",
+      "label": "Lines and substations"
+    },
+    {
+      "id": "control",
+      "label": "Grid control"
+    },
+    {
+      "id": "storage",
+      "label": "Storage"
+    },
+    {
+      "id": "demand",
+      "label": "Flexible demand"
+    },
+    {
+      "id": "supply",
+      "label": "New supply"
+    }
+  ],
+  "rings": [
+    {
+      "name": "Act",
+      "from": 7,
+      "does": "It works in the field. Give it a budget and an owner."
+    },
+    {
+      "name": "Test",
+      "from": 4,
+      "does": "It works in trials. Run one test with an end date."
+    },
+    {
+      "name": "Watch",
+      "from": 1,
+      "does": "It works in a lab at most. Write down what would change your mind."
+    }
+  ],
+  "size": {
+    "label": "How much does it matter here?",
+    "low": "a little",
+    "high": "a lot"
+  },
+  "items": [
+    {
+      "id": "dynamic-line-rating-dlr",
+      "title": "Dynamic Line Rating",
+      "summary": "Real-time transmission line capacity adjusted by weather, increasing grid flexibility.",
+      "sector": "lines",
+      "readiness": 8,
+      "score": 5,
+      "why": "It frees capacity on lines you already own, without a new permit.",
+      "next": "Pick the most congested line and fit sensors on it.",
+      "url": "https://www.envisioning.com/technologies/dynamic-line-rating-dlr",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/dynamic-line-rating-dlr",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "hvdc-supergrids",
+      "title": "HVDC Supergrids",
+      "summary": "HVDC supergrids enable efficient long-distance power transmission, connecting renewable energy sources to demand centers.",
+      "sector": "lines",
+      "readiness": 8,
+      "score": 2,
+      "why": "It matters for power that crosses countries. That is a decision for the transmission operator.",
+      "url": "https://www.envisioning.com/technologies/hvdc-supergrids",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/hvdc-supergrids",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "solid-state-transformers",
+      "title": "Solid-State Transformers",
+      "summary": "Semiconductor transformers for precise grid voltage control and bidirectional power flow.",
+      "sector": "lines",
+      "readiness": 5,
+      "score": 3,
+      "why": "One device could replace several in a crowded substation.",
+      "next": "Follow a field trial by another operator before you buy.",
+      "url": "https://www.envisioning.com/technologies/solid-state-transformers",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/solid-state-transformers",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "high-temperature-superconductivity",
+      "title": "Superconducting Cables",
+      "summary": "Cables with zero electrical resistance when cooled with liquid nitrogen.",
+      "sector": "lines",
+      "readiness": 6,
+      "score": 2,
+      "why": "It carries more power through a narrow street, but it needs cooling all the time.",
+      "url": "https://www.envisioning.com/technologies/high-temperature-superconductivity",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/high-temperature-superconductivity",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "ai-demand-forecasting-load-prediction",
+      "title": "AI Demand Forecasting",
+      "summary": "AI models predict electricity demand using diverse data for grid operators and utilities.",
+      "sector": "control",
+      "readiness": 8,
+      "score": 5,
+      "why": "Every other decision on this map needs a good forecast of load.",
+      "next": "Run it beside your present forecast for one winter and compare the errors.",
+      "url": "https://www.envisioning.com/technologies/ai-demand-forecasting-load-prediction",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/ai-demand-forecasting-load-prediction",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "self-healing-grid-algorithms",
+      "title": "Self-Healing Grid",
+      "summary": "AI grid algorithms autonomously detect faults, reroute power, and restore service in milliseconds.",
+      "sector": "control",
+      "readiness": 7,
+      "score": 4,
+      "why": "It shortens outages, and outage time is what customers notice.",
+      "next": "Start where switches can already be operated remotely.",
+      "url": "https://www.envisioning.com/technologies/self-healing-grid-algorithms",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/self-healing-grid-algorithms",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "grid-forming-inverters",
+      "title": "Grid-Forming Inverters",
+      "summary": "Inverters actively set grid voltage/frequency, emulating synchronous generators for stability.",
+      "sector": "control",
+      "readiness": 6,
+      "score": 5,
+      "why": "The grid loses its natural stability as large power plants close.",
+      "next": "Ask for it in the next battery or solar connection contract.",
+      "url": "https://www.envisioning.com/technologies/grid-forming-inverters",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/grid-forming-inverters",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "grid-digital-twins",
+      "title": "Grid Digital Twins",
+      "summary": "Virtual grid replicas mirroring real-time conditions for testing and optimization.",
+      "sector": "control",
+      "readiness": 6,
+      "score": 3,
+      "why": "It lets planners test a connection before they approve it.",
+      "next": "Model one district with a long connection queue.",
+      "url": "https://www.envisioning.com/technologies/grid-digital-twins",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/grid-digital-twins",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "autonomous-grid-orchestration",
+      "title": "Autonomous Grid Control",
+      "summary": "AI grid control for renewables, storage, and demand.",
+      "sector": "control",
+      "readiness": 5,
+      "score": 2,
+      "why": "It depends on forecasting and remote switching, so those come first.",
+      "url": "https://www.envisioning.com/technologies/autonomous-grid-orchestration",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/autonomous-grid-orchestration",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "quantum-grid-optimization",
+      "title": "Quantum Grid Optimization",
+      "summary": "Quantum computing for electricity grid optimization and balancing.",
+      "sector": "control",
+      "readiness": 4,
+      "score": 1,
+      "why": "Ordinary computers still solve the planning problems that an operator has.",
+      "url": "https://www.envisioning.com/technologies/quantum-grid-optimization",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/quantum-grid-optimization",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "flow-batteries",
+      "title": "Flow Batteries",
+      "summary": "Liquid electrolyte batteries decoupling power and energy for long-duration grid storage.",
+      "sector": "storage",
+      "readiness": 7,
+      "score": 3,
+      "why": "They can store more hours of energy without adding more power equipment.",
+      "next": "Compare one with lithium at a site that needs long storage.",
+      "url": "https://www.envisioning.com/technologies/flow-batteries",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/flow-batteries",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "flywheel-energy-storage",
+      "title": "Flywheel Storage",
+      "summary": "Stores energy as kinetic energy in a spinning rotor for grid frequency regulation.",
+      "sector": "storage",
+      "readiness": 7,
+      "score": 2,
+      "why": "It handles seconds and minutes. Most congestion lasts for hours.",
+      "url": "https://www.envisioning.com/technologies/flywheel-energy-storage",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/flywheel-energy-storage",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "gravity-battery",
+      "title": "Gravity Battery",
+      "summary": "Stores energy by lifting mass and releasing it to generate power on demand.",
+      "sector": "storage",
+      "readiness": 6,
+      "score": 1,
+      "why": "It needs height or a shaft, and few substations have one.",
+      "url": "https://www.envisioning.com/technologies/gravity-battery",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/gravity-battery",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "sodium-ion-battery-cell-development",
+      "title": "Sodium-Ion Batteries",
+      "summary": "Rechargeable batteries that use sodium ions instead of lithium as the charge carrier.",
+      "sector": "storage",
+      "readiness": 5,
+      "score": 4,
+      "why": "It avoids lithium, and a battery at a substation does not have to be light.",
+      "next": "Ask battery suppliers for a sodium-ion quote next to the lithium one.",
+      "url": "https://www.envisioning.com/technologies/sodium-ion-battery-cell-development",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/sodium-ion-battery-cell-development",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "solid-state-batteries",
+      "title": "Solid-State Batteries",
+      "summary": "Solid-state batteries use solid electrolytes for safer, higher-density energy storage.",
+      "sector": "storage",
+      "readiness": 5,
+      "score": 2,
+      "why": "The gain is energy in a small, light pack. Cars need that more than substations do.",
+      "url": "https://www.envisioning.com/technologies/solid-state-batteries",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/solid-state-batteries",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "virtual-power-plants",
+      "title": "Virtual Power Plants",
+      "summary": "Aggregated distributed energy assets managed as a single power source.",
+      "sector": "demand",
+      "readiness": 8,
+      "score": 5,
+      "why": "It pays customers to move their use, which can postpone a new cable.",
+      "next": "Buy flexibility for one congested area through a tender.",
+      "url": "https://www.envisioning.com/technologies/virtual-power-plants",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/virtual-power-plants",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "vehicle-to-grid",
+      "title": "Vehicle-to-Grid",
+      "summary": "EVs supply power back to the grid via bidirectional charging.",
+      "sector": "demand",
+      "readiness": 7,
+      "score": 4,
+      "why": "The cars arrive on the grid with or without a plan for them.",
+      "next": "Test it with one fleet that parks at the same place every night.",
+      "url": "https://www.envisioning.com/technologies/vehicle-to-grid",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/vehicle-to-grid",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "industrial-demand-flexibility",
+      "title": "Industrial Demand Flexibility",
+      "summary": "Energy-intensive facilities modulate power use to balance the grid and cut costs.",
+      "sector": "demand",
+      "readiness": 7,
+      "score": 4,
+      "why": "A few large customers can move more load than thousands of homes.",
+      "next": "Ask the ten largest customers what they can shift.",
+      "url": "https://www.envisioning.com/technologies/industrial-demand-flexibility",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/industrial-demand-flexibility",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "transactive-energy-platforms",
+      "title": "Local Energy Markets",
+      "summary": "Market-based coordination of grid supply and demand via real-time price signals.",
+      "sector": "demand",
+      "readiness": 6,
+      "score": 2,
+      "why": "Prices by the street need rules that most regulators have not written.",
+      "url": "https://www.envisioning.com/technologies/transactive-energy-platforms",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/transactive-energy-platforms",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "resilient-microgrids",
+      "title": "Resilient Microgrids",
+      "summary": "Self-contained power systems that disconnect from the main grid during outages.",
+      "sector": "demand",
+      "readiness": 8,
+      "score": 3,
+      "why": "Hospitals and water works want to keep running when the grid fails.",
+      "next": "Set one connection standard for sites that want to run alone.",
+      "url": "https://www.envisioning.com/technologies/resilient-microgrids",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/resilient-microgrids",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "perovskite-silicon-tandem-solar-cells",
+      "title": "Tandem Solar Cells",
+      "summary": "Solar cells that stack a perovskite layer on a silicon cell to exceed the efficiency limit of single-junction silicon.",
+      "sector": "supply",
+      "readiness": 8,
+      "score": 3,
+      "why": "More power from the same roof means more power going back into the street.",
+      "next": "Add it to the load scenarios for solar districts.",
+      "url": "https://www.envisioning.com/technologies/perovskite-silicon-tandem-solar-cells",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/perovskite-silicon-tandem-solar-cells",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "small-modular-reactors",
+      "title": "Small Modular Reactors",
+      "summary": "Factory-built nuclear reactors for flexible grid deployment, with early deployments underway.",
+      "sector": "supply",
+      "readiness": 8,
+      "score": 2,
+      "why": "It would connect at high voltage, outside the distribution network.",
+      "url": "https://www.envisioning.com/technologies/small-modular-reactors",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/small-modular-reactors",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "floating-offshore-wind",
+      "title": "Floating Offshore Wind",
+      "summary": "Wind turbines on floating platforms, for water too deep for a fixed foundation.",
+      "sector": "supply",
+      "readiness": 5,
+      "score": 2,
+      "why": "It lands on the coast at high voltage. Coastal operators should score it higher.",
+      "url": "https://www.envisioning.com/technologies/floating-offshore-wind",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/floating-offshore-wind",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "superhot-rock-geothermal-energy",
+      "title": "Superhot Rock Geothermal",
+      "summary": "Power from rock so hot that water in it becomes supercritical and carries more energy per well.",
+      "sector": "supply",
+      "readiness": 3,
+      "score": 1,
+      "why": "Nobody can say yet where it could be built.",
+      "url": "https://www.envisioning.com/technologies/superhot-rock-geothermal-energy",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/superhot-rock-geothermal-energy",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-fusion-reactors",
+      "title": "Nuclear Fusion Reactors",
+      "summary": "Fusion reactors for grid power, with commercial timelines moving earlier.",
+      "sector": "supply",
+      "readiness": 3,
+      "score": 1,
+      "why": "No plant has sent fusion power to a grid.",
+      "url": "https://www.envisioning.com/technologies/nuclear-fusion-reactors",
+      "sources": [
+        {
+          "url": "https://www.envisioning.com/technologies/nuclear-fusion-reactors",
+          "title": "Envisioning",
+          "date": "2026-12-20"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "title": "Ultra-High Voltage DC Transmission",
+      "reason": "the same choice as HVDC Supergrids for this reader."
+    },
+    {
+      "title": "Advanced Geothermal Systems",
+      "reason": "a supply project, with no part for the distribution operator."
+    }
+  ],
+  "gaps": [
+    "Cybersecurity of remote switching has no entry on this map.",
+    "Costs are not on this map. Ask suppliers before you decide."
+  ],
+  "method": "Readiness and summaries come from the Envisioning library. The ranking and its reasons are our example for a distribution operator, not a measurement. Change them to fit your grid.",
+  "credits": [
+    {
+      "title": "Envisioning open research",
+      "url": "https://www.envisioning.com/technologies",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: The example is built from its data with the current template
+        run: |
+          node skills/technology-map/scripts/build.mjs examples/power-grid-map/map.json examples/power-grid-map/index.html
+          git diff --exit-code examples
+      - name: The page and the kit follow the design rules
+        run: node skills/information-design/scripts/check.mjs examples/power-grid-map/index.html skills/information-design/assets/kit.css
